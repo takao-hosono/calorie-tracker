@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CaloPro</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="CaloPro"><meta name="theme-color" content="#146b72"><style>*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#183044;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px}h1{font-size:24px}h2{font-size:18px}section{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #00000008}input,select,button{font:inherit;padding:10px;border:1px solid #ccd6dd;border-radius:8px;min-width:0;max-width:100%}input{width:100%}button{background:#146b72;color:white;cursor:pointer;border:0}button.alt{background:#e7eff0;color:#16474c}button.del{background:#fbe9e9;color:#a32b2b;padding:6px}label{display:block;font-size:13px;color:#536777;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big{font-size:30px;font-weight:bold}progress{width:100%;accent-color:#168078;height:12px}small{color:#637785}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.line>*{flex:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}.item div{overflow-wrap:anywhere}.bar{height:8px;background:#168078;border-radius:5px}.protein{background:#6486bc}footer{font-size:12px;color:#637785} #suggestions{border:1px solid #ccd6dd;border-radius:8px;max-height:260px;overflow:auto;margin-top:4px}#suggestions button{display:block;width:100%;text-align:left;background:white;color:#183044;border-radius:0;border-bottom:1px solid #eee}#suggestions button:hover,#suggestions button:focus{background:#e7eff0}#suggestions small{display:block;margin-top:4px}#favPanel{border:1px solid #ccd6dd;border-radius:10px;padding:12px;margin-bottom:12px}.favActions{display:flex;gap:5px;flex-wrap:wrap}.favActions button{padding:7px;font-size:14px}.favActions button:disabled{opacity:.35;cursor:default}#favForm{border-top:1px solid #ccd6dd;padding-top:10px}.name-line{display:flex;gap:8px;align-items:stretch}.name-line input{flex:1;width:auto;min-width:0}.name-line button{flex:none;white-space:nowrap} .photo-tools{margin:12px 0}.photo-tools>button{width:100%}#photoPanel{border:1px solid #ccd6dd;border-radius:10px;margin-top:8px;padding:12px;background:#f7faf9}#photoPanel textarea{width:100%;font:inherit;border:1px solid #ccd6dd;border-radius:8px;padding:10px;resize:vertical}#mealPhoto{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:#e7eff0}#photoStatus{margin:6px 0;font-size:13px;color:#16474c;overflow-wrap:anywhere}.photo-note{font-size:13px;line-height:1.6;margin:10px 0}.chat-link{display:flex;justify-content:center;align-items:center;background:#e7eff0;color:#16474c;border-radius:8px;padding:10px;text-decoration:none;text-align:center}.chat-link:focus-visible{outline:2px solid #146b72}#photoPanel [hidden]{display:none!important}@media(max-width:420px){.name-line button{padding:10px 8px}.photo-tools .line>*{flex:1 1 120px}}</style><main><h1>CaloPro</h1><small>Ver.2.7｜Calorie &amp; Protein Tracker</small><section><h2>食事を記録</h2><div class="line"><button class="alt" id="prev">◀</button><input type="date" id="day"><button class="alt" id="next">▶</button></div><label>区分</label><select id="meal"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option><option>飲酒</option><option>サプリ</option></select><label>お気に入り（選択すると入力欄に反映）</label><select id="fav" style="width:100%"></select><p><button type="button" class="alt" id="manageFav" aria-expanded="false">★ お気に入り管理・編集</button></p><div id="favPanel" hidden><div id="favList"></div><p><button class="alt" id="newFav">＋ 新規登録</button></p><form id="favForm" hidden><label>食品名</label><input id="editName" required><div class="grid"><div><label>1食分 kcal</label><input id="editK" type="number" min="0" step="any" required></div><div><label>1食分 たんぱく質 g</label><input id="editP" type="number" min="0" step="any" required></div></div><label>食事区分</label><select id="editMeal"></select><div class="line"><button type="submit">保存</button><button type="button" class="alt" id="cancelFav">キャンセル</button></div></form><small>変更は今後の入力に反映されます。過去の記録は変わりません。</small></div><label for="name">食品名（直接入力・検索）</label><div class="name-line"><input id="name" autocomplete="off" placeholder="例：カロリーメイト、ゆで卵"><button type="button" id="clearName" class="alt" aria-label="食品名と入力内容をクリア">× クリア</button></div><div id="suggestions" hidden></div><small id="searchHint" aria-live="polite"></small><div class="photo-tools"><button type="button" id="togglePhoto" class="alt" aria-expanded="false">📷 写真から栄養を推定</button><div id="photoPanel" hidden>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CaloPro</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="CaloPro"><meta name="theme-color" content="#146b72"><style>*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#183044;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px}h1{font-size:24px}h2{font-size:18px}section{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #00000008}input,select,button{font:inherit;padding:10px;border:1px solid #ccd6dd;border-radius:8px;min-width:0;max-width:100%}input{width:100%}button{background:#146b72;color:white;cursor:pointer;border:0}button.alt{background:#e7eff0;color:#16474c}button.del{background:#fbe9e9;color:#a32b2b;padding:6px}label{display:block;font-size:13px;color:#536777;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big{font-size:30px;font-weight:bold}progress{width:100%;accent-color:#168078;height:12px}small{color:#637785}.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.line>*{flex:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}.item div{overflow-wrap:anywhere}.bar{height:8px;background:#168078;border-radius:5px}.protein{background:#6486bc}footer{font-size:12px;color:#637785} #suggestions{border:1px solid #ccd6dd;border-radius:8px;max-height:260px;overflow:auto;margin-top:4px}#suggestions button{display:block;width:100%;text-align:left;background:white;color:#183044;border-radius:0;border-bottom:1px solid #eee}#suggestions button:hover,#suggestions button:focus{background:#e7eff0}#suggestions small{display:block;margin-top:4px}#favPanel{border:1px solid #ccd6dd;border-radius:10px;padding:12px;margin-bottom:12px}.favActions{display:flex;gap:5px;flex-wrap:wrap}.favActions button{padding:7px;font-size:14px}.favActions button:disabled{opacity:.35;cursor:default}#favForm{border-top:1px solid #ccd6dd;padding-top:10px}.name-line{display:flex;gap:8px;align-items:stretch}.name-line input{flex:1;width:auto;min-width:0}.name-line button{flex:none;white-space:nowrap} .photo-tools{margin:12px 0}.photo-tools>button{width:100%}#photoPanel{border:1px solid #ccd6dd;border-radius:10px;margin-top:8px;padding:12px;background:#f7faf9}#photoPanel textarea{width:100%;font:inherit;border:1px solid #ccd6dd;border-radius:8px;padding:10px;resize:vertical}#mealPhoto{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:#e7eff0}#photoStatus{margin:6px 0;font-size:13px;color:#16474c;overflow-wrap:anywhere}.photo-note{font-size:13px;line-height:1.6;margin:10px 0}.chat-link{display:flex;justify-content:center;align-items:center;background:#e7eff0;color:#16474c;border-radius:8px;padding:10px;text-decoration:none;text-align:center}.chat-link:focus-visible{outline:2px solid #146b72}#photoPanel [hidden]{display:none!important}@media(max-width:420px){.name-line button{padding:10px 8px}.photo-tools .line>*{flex:1 1 120px}}.paste-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.paste-row button{font-size:14px;padding:8px 12px}</style><main><h1>CaloPro</h1><small>Ver.2.8｜Calorie &amp; Protein Tracker</small><section><h2>食事を記録</h2><div class="line"><button class="alt" id="prev">◀</button><input type="date" id="day"><button class="alt" id="next">▶</button></div><label>区分</label><select id="meal"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option><option>飲酒</option><option>サプリ</option></select><label>お気に入り（選択すると入力欄に反映）</label><select id="fav" style="width:100%"></select><p><button type="button" class="alt" id="manageFav" aria-expanded="false">★ お気に入り管理・編集</button></p><div id="favPanel" hidden><div id="favList"></div><p><button class="alt" id="newFav">＋ 新規登録</button></p><form id="favForm" hidden><label>食品名</label><input id="editName" required><div class="grid"><div><label>1食分 kcal</label><input id="editK" type="number" min="0" step="any" required></div><div><label>1食分 たんぱく質 g</label><input id="editP" type="number" min="0" step="any" required></div></div><label>食事区分</label><select id="editMeal"></select><div class="line"><button type="submit">保存</button><button type="button" class="alt" id="cancelFav">キャンセル</button></div></form><small>変更は今後の入力に反映されます。過去の記録は変わりません。</small></div><label for="name">食品名（直接入力・検索）</label><div class="name-line"><input id="name" autocomplete="off" placeholder="例：カロリーメイト、ゆで卵"><button type="button" id="clearName" class="alt" aria-label="食品名と入力内容をクリア">× クリア</button></div><div id="suggestions" hidden></div><small id="searchHint" aria-live="polite"></small><div class="photo-tools"><button type="button" id="togglePhoto" class="alt" aria-expanded="false">📷 写真から栄養を推定</button><div id="photoPanel" hidden>
 <p class="photo-note">ChatGPTで写真を解析し、推定値を取り込みます。APIキーや追加サーバーは不要です。写真だけでは重量や調理油などを正確に測れないため、結果を確認してください。</p>
 <div class="line"><button type="button" id="takePhoto">写真を撮る</button><button type="button" class="alt" id="choosePhoto">写真を選ぶ</button></div>
 <input type="file" id="cameraFile" accept="image/*" capture="environment" hidden><input type="file" id="galleryFile" accept="image/*" hidden>
@@ -6,8 +6,8 @@
 <p class="photo-note"><strong>① ChatGPTで解析</strong><br>依頼文をコピーし、ChatGPTに写真を添付して送信してください。アプリで撮影した写真は「写真を共有・保存」から渡せます。</p>
 <div class="line"><button type="button" class="alt" id="copyPrompt">解析依頼文をコピー</button><a id="openChat" class="chat-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a></div>
 <textarea id="promptText" readonly rows="5" aria-label="ChatGPT用の解析依頼文" hidden></textarea>
-<p class="photo-note"><strong>② 推定結果を取り込む</strong><br>ChatGPTが返したJSONをコピーして、下に貼り付けてください。</p>
-<label for="photoResult">解析結果</label><textarea id="photoResult" rows="4" placeholder='{"name":"食事名","kcal":600,"protein_g":25}'></textarea>
+<p class="photo-note"><strong>② 推定結果を取り込む</strong><br>ChatGPTの回答をそのままコピーして貼り付けてください。普通の文章・合計付きの表・JSONに対応します。</p>
+<div class="paste-row"><label for="photoResult">解析結果</label><button type="button" class="alt" id="pasteEstimate">貼り付け</button></div><textarea id="photoResult" rows="5" placeholder="食品名：牛焼肉弁当&#10;カロリー：約620 kcal&#10;たんぱく質：約28 g"></textarea>
 <div class="line"><button type="button" id="importEstimate">食品入力欄へ反映</button><button type="button" class="alt" id="clearEstimate">結果をクリア</button></div>
 <p id="photoStatus" role="status" aria-live="polite"></p>
 <small>写真は自動送信・保存しません。ChatGPTへの添付はご自身で行います。推定結果はそのまま記録されず、入力欄で修正できます。</small>
@@ -47,7 +47,7 @@ function resetFoodInput(){
 }
 $('clearName').onclick=resetFoodInput;
 // Photo-assisted estimation via a user-controlled ChatGPT handoff.
-const PHOTO_PROMPT='添付した食事写真に写っている食事の、見えている量を食べた場合の概算カロリー(kcal)とたんぱく質(g)を推定してください。料理名、量、調理法が判断できない部分は一般的な量を仮定した推定値とし、写真だけで不明な場合は無理に断定しないでください。CaloProへの取り込み用に、料理全体の合計を次の形式のJSONオブジェクト1個だけで返してください。数値は非負の数値（単位文字なし）とし、nameには推定した料理名と推定である旨を含めてください。形式：{"name":"料理名（写真推定）","kcal":600,"protein_g":25}。例の数値は使わず、写真に合わせて推定してください。判定できない場合は数値をnullとしてください。';
+const PHOTO_PROMPT="添付した食事写真に写っている量を食べた場合の概算カロリー（kcal）とたんぱく質（g）を推定してください。料理名や量、調理方法が不明な部分は一般的な量を仮定し、推定値と明記してください。CaloProに貼り付けるため、食事全体の合計を次の3行の形式で返してください。食品名：料理名（写真推定）／カロリー：約○○ kcal／たんぱく質：約○○ g（各項目を改行し、○○を実際の推定数値に置き換えてください）。数値が判断できなければ不明としてください。";
 $('promptText').value=PHOTO_PROMPT;
 let mealPhotoFile=null, mealPhotoURL=null;
 function photoStatus(msg,error=false){$('photoStatus').textContent=msg;$('photoStatus').style.color=error?'#a32b2b':'#16474c'}
@@ -78,15 +78,110 @@ $('copyPrompt').onclick=async()=>{
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(PHOTO_PROMPT);photoStatus('依頼文をコピーしました。ChatGPTに写真と一緒に送ってください。')}
  catch(e){$('promptText').hidden=false;$('promptText').focus();$('promptText').select();photoStatus('依頼文を選択しました。手動でコピーしてください。')}
 };
+
+// Read explicit totals in natural text, Markdown/clipboard tables and legacy JSON.
 function parsePhotoEstimate(raw){
- const text=raw.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'').trim();
- const v=JSON.parse(text);
- if(!v||Array.isArray(v)||typeof v.name!=='string'||!v.name.trim()||typeof v.kcal!=='number'||typeof v.protein_g!=='number'||!Number.isFinite(v.kcal)||!Number.isFinite(v.protein_g)||v.kcal<0||v.protein_g<0)throw Error('入力形式');
- return {name:v.name.trim(),kcal:v.kcal,protein_g:v.protein_g};
+ const input=String(raw||'').trim();
+ if(!input)throw Error('empty');
+ const jsonText=input.replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,'').trim();
+ if(jsonText.startsWith('{')){
+  const v=JSON.parse(jsonText);
+  if(!v||Array.isArray(v)||typeof v.name!=='string'||!v.name.trim()||typeof v.kcal!=='number'||typeof v.protein_g!=='number'||!Number.isFinite(v.kcal)||!Number.isFinite(v.protein_g)||v.kcal<0||v.protein_g<0)throw Error('invalid');
+  return {name:v.name.trim(),kcal:v.kcal,protein_g:v.protein_g,range:false};
+ }
+ const t=input.normalize('NFKC').replace(/\*\*|__|\x60/g,'').replace(/(?<=\d),(?=\d{3}(?:\D|$))/g,'').replace(/[～〜–—]/g,'~');
+ const lines=t.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const K='(?:摂取カロリー|総カロリー|推定カロリー|カロリー|エネルギー|熱量)';
+ const P='(?:たんぱく質|タンパク質|蛋白質|たん白質|タンパク|たんぱく|protein)';
+ const TOTAL=/(?:合計|総計|トータル|食事全体|全体の合計|総摂取量|合算|合計値)/;
+ const num='(\\d+(?:\\.\\d+)?)';
+ const range=num+'(?:\\s*(?:kcal|g)?\\s*(?:~|から|-)\\s*(?:約\\s*)?'+num+')?';
+ const approx='(?:約|およそ|概算|推定|目安|約\\s*)?\\s*';
+ function oneVal(m){
+  const lo=Number(m[1]),hi=m[2]===undefined?lo:Number(m[2]);
+  if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<0||hi<lo)throw Error('invalid');
+  return {n:Math.round(((lo+hi)/2)*100)/100,r:m[2]!==undefined};
+ }
+ function unique(vals){
+  if(!vals.length)return null;
+  if(vals.some(x=>x.n!==vals[0].n))throw Error('ambiguous');
+  return {n:vals[0].n,r:vals.some(x=>x.r)};
+ }
+ function scan(str,pattern){return [...str.matchAll(new RegExp(pattern,'gi'))].map(oneVal)}
+ function cellVal(str,unit){
+  const m=str.trim().match(new RegExp('^'+approx+range+'\\s*(?:'+unit+')?\\s*(?:程度|前後|くらい|目安)?$','i'));
+  return m?oneVal(m):null;
+ }
+ function cells(line){
+  if(!/[|\t]/.test(line))return null;
+  return line.trim().replace(/^\|\s*|\s*\|$/g,'').split(/[|\t]/).map(x=>x.trim());
+ }
+ let name='';
+ const nameLine=lines.find(l=>/^(?:[-・#]\s*)?(?:食品名|食事名|料理名|メニュー)\s*[:：]/.test(l));
+ if(nameLine)name=nameLine.replace(/^(?:[-・#]\s*)?(?:食品名|食事名|料理名|メニュー)\s*[:：]\s*/,'').trim();
+ // Explicit total row with known table column positions supports numeric-only cells.
+ let kv=null,pv=null,ki=-1,pi=-1;
+ const tableTotals=[];
+ for(const l of lines){
+  const c=cells(l);if(!c)continue;
+  if(!TOTAL.test(c[0]||'')){
+   const a=c.findIndex(x=>new RegExp(K+'|kcal','i').test(x));
+   const b=c.findIndex(x=>new RegExp(P,'i').test(x));
+   if(a>=0&&b>=0&&a!==b){ki=a;pi=b;}
+   continue;
+  }
+  if(ki>=0&&pi>=0&&c.length>Math.max(ki,pi)){
+   const k=cellVal(c[ki],'kcal'),v=cellVal(c[pi],'g');
+   if(k&&v)tableTotals.push([k,v]);
+  }
+ }
+ if(tableTotals.length){kv=unique(tableTotals.map(v=>v[0]));pv=unique(tableTotals.map(v=>v[1]));}
+ if(!kv||!pv){
+  // Prefer the explicit total line/section; never silently add or use only a component.
+  const isTotalLine=l=>/^(?:[-・#>\s]*\|?\s*)?(?:[0-9]+[.)]\s*)?(?:合計(?:値)?|総計|トータル|食事全体|全体の合計|総摂取量|合算)(?:\s|[:：|()\-]|$)|(?:推定)?(?:カロリー|たんぱく質|タンパク質)(?:の)?合計/.test(l);
+  const totalIdx=lines.map((l,i)=>isTotalLine(l)?i:-1).filter(i=>i>=0);
+  const totalBlocks=totalIdx.map(i=>{
+   const line=lines[i],following=[];
+   // Totals may be on a title followed by two labeled nutrient lines.
+   if(!/\d/.test(line))for(let j=i+1;j<Math.min(i+4,lines.length);j++){
+    if(new RegExp(K+'|'+P,'i').test(lines[j]))following.push(lines[j]);else break;
+   }
+   return [line,...following].join('\n');
+  });
+  let scope=totalBlocks.length?totalBlocks.join('\n'):t;
+  const sep='\\s*(?:(?:\\([^)]*\\))\\s*)?(?:(?:は|が|[:=|])\\s*)?'+approx;
+  const ks=scan(scope,'(?:'+K+')'+sep+range+'\\s*(?:kcal)?');
+  const ps=scan(scope,'(?:'+P+')'+sep+range+'\\s*(?:g)?');
+  const kus=scan(scope,'(?<![\\d.\\-~])'+range+'\\s*kcal\\b');
+  // Only use unlabeled grams in a single unambiguous answer or explicit total.
+  const pus=scan(scope,'(?<![\\d.\\-~])'+range+'\\s*g\\b');
+  // For plain text, refuse conflicting kcal totals or multi-row component values.
+  kv=unique(ks.length?ks:kus);
+  // Unlabeled grams can be a serving weight, fat or carbohydrate. Only infer
+  // protein from a compact calorie/gram pair or an explicit total row.
+  const compactPair=scope.split(/\r?\n/).some(l=>new RegExp('^\\s*(?:[-・#>]*\\s*)?(?:(?:合計|総計|トータル|食事全体)\\s*[:|]?\\s*)?'+approx+range+'\\s*kcal\\s*(?:[/|、,・;]\\s*|\\s+)'+approx+range+'\\s*g\\s*(?:[。.]|程度|前後)?\\s*$','i').test(l));
+  const safeTotalPair=totalBlocks.length>0&&!/(?:脂質|脂肪|糖質|炭水化物|食物繊維|塩分|重量|食塩|可食部)/.test(scope)&&!new RegExp(P,'i').test(scope)&&pus.length===1&&kus.length===1;
+  pv=unique(ps.length?ps:(compactPair||safeTotalPair?pus:[]));
+  if(!totalBlocks.length&&kus.length>1&&kus.some(x=>x.n!==kv?.n))throw Error('ambiguous');
+  if(!totalBlocks.length&&!ps.length&&pus.length>1)throw Error('ambiguous');
+  // If only one range endpoint is matched in a label expression, request clarification.
+  if(!kv||!pv)throw Error('missing');
+ }
+ if(!name){
+  const single=lines.find(l=>/^(?:#+\s*)?[^:：|\t\d]{2,40}$/.test(l)&&/(弁当|定食|丼|ラーメン|カレー|サンドイッチ|サラダ|パスタ|うどん|そば|料理|おにぎり)/.test(l)&&!/(推定結果|推定内訳|栄養|カロリー|たんぱく質|合計|写真から)/.test(l));
+  if(single)name=single.replace(/^#+\s*/,'');
+ }
+ if(!name)name='食事（写真推定）';
+ else if(!/推定|概算/.test(name))name+='（写真推定）';
+ return {name,kcal:kv.n,protein_g:pv.n,range:kv.r||pv.r};
 }
+$('pasteEstimate').onclick=async()=>{
+ try{if(!navigator.clipboard?.readText)throw Error('clipboard');const t=await navigator.clipboard.readText();if(!t.trim())throw Error('empty');$('photoResult').value=t;photoStatus('貼り付けました。「食品入力欄へ反映」を押してください。')}
+ catch(e){$('photoResult').focus();photoStatus('解析結果欄を長押しして「ペースト」、または Ctrl+V で貼り付けてください。')}
+};
 $('importEstimate').onclick=()=>{
- try{const v=parsePhotoEstimate($('photoResult').value);$('fav').value='';$('name').value=v.name;$('k').value=v.kcal;$('p').value=v.protein_g;$('qty').value=1;closeSuggestions();preview();photoStatus('推定値を入力欄に反映しました。数値を確認・修正後、「記録する」を押してください。');$('k').focus();}
- catch(e){photoStatus('取り込めませんでした。ChatGPTのJSON全体を貼り付けてください。数値が不明の場合は手入力してください。',true)}
+ try{const v=parsePhotoEstimate($('photoResult').value);$('fav').value='';$('name').value=v.name;$('k').value=v.kcal;$('p').value=v.protein_g;$('qty').value=1;closeSuggestions();preview();photoStatus('推定値を入力欄に反映しました。'+(v.range?'範囲は中央値で取り込みました。':'')+'数値を確認・修正後、「記録する」を押してください。');$('k').focus();}
+ catch(e){photoStatus(e.message==='empty'?'解析結果が空です。ChatGPTの回答を貼り付けてください。':'カロリー・たんぱく質の合計が判別できません。回答全体を貼り付けるか、合計の数値を「カロリー：620 kcal」「たんぱく質：28 g」のように入力してください。',true)}
 };
 $('clearEstimate').onclick=()=>{$('photoResult').value='';photoStatus('')};
 </script></html>
